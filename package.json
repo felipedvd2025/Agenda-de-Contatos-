@@ -1,0 +1,15 @@
+{
+  "name": "agenda-de-contatos",
+  "version": "1.0.0",
+  "description": "Agenda de contatos feita com Electron",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [],
+  "author": "Felipe da Costa",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^45.7.0"
+  }
+}
