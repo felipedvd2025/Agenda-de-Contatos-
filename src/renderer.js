@@ -13,6 +13,10 @@ function mostrarMensagem(texto, tipo) {
   mensagem.hidden = false;
 }
 
+function esconderMensagem() {
+  mensagem.hidden = true;
+}
+
 // "Maria Souza" -> "MS"; "Ana" -> "A"; nome vazio -> "?"
 function iniciais(nome) {
   const partes = nome.trim().split(/\s+/).filter(Boolean);
@@ -117,6 +121,13 @@ form.addEventListener('submit', async (evento) => {
   mostrarMensagem(`Contato adicionado: ${resultado.contato.nome}.`, 'sucesso');
   campoNome.focus();
   await carregarContatos(resultado.contato.telefone);
+});
+
+// Menu Arquivo > Novo contato (Ctrl+N): limpa o formulário e põe o cursor no nome
+window.api.aoNovoContato(() => {
+  form.reset();
+  esconderMensagem();
+  campoNome.focus();
 });
 
 carregarContatos();

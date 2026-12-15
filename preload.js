@@ -5,4 +5,7 @@ contextBridge.exposeInMainWorld('api', {
   // tela -> processo principal (pedido com resposta)
   listarContatos: () => ipcRenderer.invoke('contatos:listar'),
   adicionarContato: (contato) => ipcRenderer.invoke('contatos:adicionar', contato),
+
+  // processo principal -> tela (aviso do menu "Novo contato")
+  aoNovoContato: (callback) => ipcRenderer.on('menu:novo-contato', () => callback()),
 });
