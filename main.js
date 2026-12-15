@@ -9,6 +9,11 @@ function criarJanela() {
     minWidth: 720,
     minHeight: 480,
     title: 'Agenda de Contatos',
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
+      contextIsolation: true,
+      nodeIntegration: false,
+    },
   });
 
   janela.loadFile(path.join(__dirname, 'src', 'index.html'));
