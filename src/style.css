@@ -1,0 +1,138 @@
+:root {
+  --painel: #f4f6f9;
+  --fundo: #ffffff;
+  --texto: #1c2430;
+  --apoio: #5d6878;
+  --borda: #dde3ea;
+  --azul: #1a66d2;
+  --azul-escuro: #1553ad;
+  --azul-claro: #e8f0fc;
+  --erro: #b3261e;
+  --erro-fundo: #fdecea;
+  --sucesso: #1b7a46;
+  --sucesso-fundo: #e7f5ed;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 14px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+h1, h2, p { margin: 0; }
+button, input { font: inherit; }
+
+/* Painel de cadastro (fixo à esquerda) */
+.painel-cadastro {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 28px 24px;
+  background: var(--painel);
+  border-right: 1px solid var(--borda);
+  overflow-y: auto;
+}
+.marca h1 { font-size: 20px; font-weight: 600; line-height: 1.3; }
+.marca p { margin-top: 2px; color: var(--apoio); }
+
+.formulario { display: flex; flex-direction: column; }
+.formulario h2 { margin-bottom: 14px; font-size: 15px; font-weight: 600; }
+.formulario label { margin: 10px 0 5px; font-weight: 600; font-size: 13px; }
+.formulario input {
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: var(--fundo);
+  color: var(--texto);
+}
+.formulario input::placeholder { color: #8a94a3; }
+.formulario input:hover { border-color: #b9c3cf; }
+.formulario input:focus { border-color: var(--azul); outline: 3px solid var(--azul-claro); }
+
+.botao-principal {
+  height: 40px;
+  margin-top: 20px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--azul);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.botao-principal:hover { background: var(--azul-escuro); }
+.botao-principal:focus-visible { outline: 3px solid var(--azul-claro); outline-offset: 2px; }
+
+.aviso { margin-top: 14px; padding: 9px 12px; border-radius: 8px; font-size: 13px; }
+.aviso-erro { color: var(--erro); background: var(--erro-fundo); }
+.aviso-sucesso { color: var(--sucesso); background: var(--sucesso-fundo); }
+
+/* Lista de contatos (só ela rola) */
+.area-contatos { display: flex; flex-direction: column; height: 100vh; min-width: 0; }
+.cabecalho-lista {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 28px 32px 8px;
+}
+.cabecalho-lista h2 { font-size: 20px; font-weight: 600; }
+.contador { color: var(--apoio); }
+
+.lista-rolagem { flex: 1; overflow-y: auto; padding: 0 20px 24px; }
+.lista-contatos { margin: 0; padding: 0; list-style: none; }
+
+.letra {
+  position: sticky;
+  top: 0;
+  padding: 12px 12px 4px;
+  background: var(--fundo);
+  color: var(--azul);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.contato {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  scroll-margin-top: 40px; /* não fica escondido atrás da letra fixa */
+}
+.contato:hover { background: var(--painel); }
+.contato-info { display: flex; flex-direction: column; min-width: 0; }
+.contato-nome { font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.contato-telefone { color: var(--apoio); font-variant-numeric: tabular-nums; }
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-weight: 600;
+}
+.avatar-0 { background: #dce8fb; color: #1a4fa0; }
+.avatar-1 { background: #d6efe9; color: #0e6458; }
+.avatar-2 { background: #e5e2f8; color: #4a3d9e; }
+.avatar-3 { background: #e3e8ee; color: #3a4757; }
+.avatar-4 { background: #e2eddc; color: #3d6629; }
+
+/* O contato que acabou de entrar pisca em azul claro */
+.recem-adicionado { animation: destaque 1.8s ease-out; }
+@keyframes destaque {
+  from { background: var(--azul-claro); }
+  to { background: transparent; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recem-adicionado { animation: none; background: var(--azul-claro); }
+}
+
+.estado-vazio { max-width: 300px; margin: 72px auto 0; text-align: center; color: var(--apoio); }
+.estado-vazio-titulo { margin-bottom: 4px; color: var(--texto); font-size: 15px; font-weight: 600; }

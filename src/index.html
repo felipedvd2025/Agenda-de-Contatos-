@@ -4,8 +4,45 @@
     <meta charset="UTF-8" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'" />
     <title>Agenda de Contatos</title>
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <h1>Agenda de Contatos</h1>
+    <aside class="painel-cadastro" aria-labelledby="titulo-formulario">
+      <div class="marca">
+        <h1>Agenda de Contatos</h1>
+        <p>Seus contatos salvos neste computador.</p>
+      </div>
+
+      <form id="form-contato" class="formulario">
+        <h2 id="titulo-formulario">Novo contato</h2>
+
+        <label for="nome">Nome</label>
+        <input id="nome" name="nome" type="text" autocomplete="off" placeholder="Ex.: Maria Souza" />
+
+        <label for="telefone">Telefone</label>
+        <input id="telefone" name="telefone" type="tel" autocomplete="off" placeholder="Ex.: (99) 98888-7777" required />
+
+        <button type="submit" class="botao-principal">Adicionar</button>
+
+        <p id="mensagem" class="aviso" role="status" hidden></p>
+      </form>
+    </aside>
+
+    <main class="area-contatos" aria-labelledby="titulo-lista">
+      <div class="cabecalho-lista">
+        <h2 id="titulo-lista">Contatos</h2>
+        <span id="contador" class="contador">0 contatos</span>
+      </div>
+
+      <div class="lista-rolagem">
+        <div id="lista-vazia" class="estado-vazio">
+          <p class="estado-vazio-titulo">Nenhum contato ainda</p>
+          <p>Preencha o nome e o telefone ao lado e clique em Adicionar.</p>
+        </div>
+        <ul id="lista-contatos" class="lista-contatos"></ul>
+      </div>
+    </main>
+
+    <script src="renderer.js"></script>
   </body>
 </html>
