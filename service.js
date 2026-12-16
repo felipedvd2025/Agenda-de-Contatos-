@@ -51,4 +51,20 @@ async function adicionarContato(dados) {
   return { ok: true, contato: novoContato };
 }
 
-module.exports = { validarContato, listarContatos, adicionarContato };
+// Remove o contato que tem esse telefone (o telefone é único por causa da regra 2)
+async function excluirContato(telefone) {
+  const contatos = await repositorio.carregar();
+  const alvo = somenteDigitos(telefone);
+
+  const contato = contatos.find((existente) => somenteDigitos(existente.telefone) === alvo);
+  if (!contato) {
+    return { ok: false, mensagem: 'Contato não encontrado.' };
+  }
+
+  const restantes = contatos.filter((existente) => existente !== contato);
+  await repositorio.salvar(restantes);
+
+  return { ok: true, contato };
+}
+
+module.exports = { validarContato, listarContatos, adicionarContato, excluirContato };

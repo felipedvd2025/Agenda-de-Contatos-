@@ -61,9 +61,34 @@ function criarItemContato(contato) {
   telefone.className = 'contato-telefone';
   telefone.textContent = contato.telefone;
 
-  info.append(nome, telefone);
-  item.append(avatar, info);
+    info.append(nome, telefone);
+
+  const botaoExcluir = document.createElement('button');
+  botaoExcluir.type = 'button';
+  botaoExcluir.className = 'botao-excluir';
+  botaoExcluir.textContent = 'Excluir';
+  botaoExcluir.setAttribute('aria-label', `Excluir ${contato.nome}`);
+  botaoExcluir.addEventListener('click', () => excluirContato(contato));
+
+  item.append(avatar, info, botaoExcluir);
   return item;
+}
+
+async function excluirContato(contato) {
+  const resultado = await window.api.excluirContato({
+    nome: contato.nome,
+    telefone: contato.telefone,
+  });
+
+  if (resultado.cancelado) return; // clicou em Cancelar na confirmação
+
+  if (!resultado.ok) {
+    mostrarMensagem(resultado.mensagem, 'erro');
+    return;
+  }
+
+  mostrarMensagem(`Contato excluído: ${resultado.contato.nome}.`, 'sucesso');
+  await carregarContatos();
 }
 
 // Desenha a lista em ordem alfabética, separada por letra.

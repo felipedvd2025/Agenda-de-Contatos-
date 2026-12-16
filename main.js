@@ -1,5 +1,5 @@
 // main.js — processo principal: cria a janela, o menu e recebe os pedidos da tela
-const { app, BrowserWindow, ipcMain, Menu } = require('electron');
+const { app, BrowserWindow, ipcMain, Menu, dialog } = require('electron');
 const path = require('path');
 const service = require('./service');
 const repositorio = require('./repositorio');
@@ -62,6 +62,31 @@ app.whenReady().then(() => {
     } catch (erro) {
       console.error(erro);
       return { ok: false, mensagem: 'Não foi possível salvar o contato.' };
+    }
+  });
+
+  ipcMain.handle('contatos:excluir', async (evento, contato) => {
+    // Caixa de confirmação nativa do sistema, presa à janela do app
+    const janela = BrowserWindow.fromWebContents(evento.sender);
+    const { response } = await dialog.showMessageBox(janela, {
+      type: 'warning',
+      buttons: ['Excluir', 'Cancelar'],
+      defaultId: 1,
+      cancelId: 1,
+      title: 'Excluir contato',
+      message: `Excluir ${contato.nome}?`,
+      detail: 'Essa ação não pode ser desfeita.',
+    });
+
+    if (response !== 0) {
+      return { ok: false, cancelado: true };
+    }
+
+    try {
+      return await service.excluirContato(contato.telefone);
+    } catch (erro) {
+      console.error(erro);
+      return { ok: false, mensagem: 'Não foi possível excluir o contato.' };
     }
   });
 

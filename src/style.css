@@ -124,6 +124,23 @@ button, input { font: inherit; }
 .avatar-3 { background: #e3e8ee; color: #3a4757; }
 .avatar-4 { background: #e2eddc; color: #3d6629; }
 
+/* Botão Excluir: aparece ao passar o mouse ou ao chegar nele com Tab */
+.botao-excluir {
+  margin-left: auto;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--erro);
+  font-weight: 600;
+  cursor: pointer;
+  opacity: 0;
+}
+.contato:hover .botao-excluir,
+.botao-excluir:focus-visible { opacity: 1; }
+.botao-excluir:hover { background: var(--erro-fundo); }
+.botao-excluir:focus-visible { outline: 3px solid var(--azul-claro); }
+
 /* O contato que acabou de entrar pisca em azul claro */
 .recem-adicionado { animation: destaque 1.8s ease-out; }
 @keyframes destaque {
