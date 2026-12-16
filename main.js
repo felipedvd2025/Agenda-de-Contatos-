@@ -73,6 +73,7 @@ app.whenReady().then(() => {
       buttons: ['Excluir', 'Cancelar'],
       defaultId: 1,
       cancelId: 1,
+      noLink: true,
       title: 'Excluir contato',
       message: `Excluir ${contato.nome}?`,
       detail: 'Essa ação não pode ser desfeita.',
