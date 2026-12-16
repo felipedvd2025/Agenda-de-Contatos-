@@ -16,6 +16,7 @@ Aplicação desktop feita com Electron para cadastrar contatos (nome e telefone)
 - Mostrar na tela a mensagem de erro devolvida pelo processo principal
 - Salvar os contatos em `contatos.json`, na pasta `app.getPath('userData')`. Ao fechar e abrir o app, a lista continua lá.
 - Menu nativo **Arquivo > Novo contato** (`Ctrl+N` / `Cmd+N`), que limpa o formulário e coloca o cursor no campo Nome
+- Excluir um contato, com confirmação na caixa de diálogo nativa do sistema
 
 ## Tecnologias
 
