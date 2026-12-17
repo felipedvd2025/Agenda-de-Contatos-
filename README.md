@@ -12,7 +12,7 @@ Aplicação desktop feita com Electron para cadastrar contatos (nome e telefone)
 - Ver os contatos em ordem alfabética, separados por letra e com as iniciais de cada pessoa
 - Validar as regras no `service.js`:
   - o nome é obrigatório
-  - não pode haver dois contatos com o mesmo telefone (a comparação usa só os dígitos, então `(99) 98888-7777` e `99988887777` contam como o mesmo número)
+  - não pode haver dois contatos com o mesmo telefone
 - Mostrar na tela a mensagem de erro devolvida pelo processo principal
 - Salvar os contatos em `contatos.json`, na pasta `app.getPath('userData')`. Ao fechar e abrir o app, a lista continua lá.
 - Menu nativo **Arquivo > Novo contato** (`Ctrl+N` / `Cmd+N`), que limpa o formulário e coloca o cursor no campo Nome
